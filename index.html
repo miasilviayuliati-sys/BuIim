@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Bu Iim Tercinta</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&family=Playfair+Display:ital,wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary: #af8934; 
+            --secondary: #fdfaf3; 
+            --accent: #d4a373;
+            --text: #432818;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fdfaf3 0%, #faedcd 100%);
+            color: var(--text);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .bg-elements {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating {
+            position: absolute;
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: scale(1.1) blur(10px);
+            z-index: 10;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1) blur(0);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .polaroid-wrapper {
+            position: relative;
+            background: white;
+            padding: 1rem 1rem 4rem 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transform: rotate(-2deg);
+            transition: transform 0.5s;
+        }
+
+        .polaroid-wrapper:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .polaroid-wrapper img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+            background: #f8f8f8;
+        }
+
+        .polaroid-text {
+            position: absolute;
+            bottom: 1rem;
+            left: 0;
+            right: 0;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .gift-box {
+            font-size: 100px;
+            cursor: pointer;
+            transition: 0.3s;
+            animation: shake 2s infinite;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: rotate(0); }
+            10%, 30%, 50%, 70%, 90% { transform: rotate(-10deg); }
+            20%, 40%, 60%, 80% { transform: rotate(10deg); }
+        }
+
+        .btn-fancy {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 999px;
+            font-weight: 600;
+            box-shadow: 0 10px 20px rgba(175, 137, 52, 0.3);
+            transition: 0.3s;
+        }
+
+        .btn-fancy:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(175, 137, 52, 0.4);
+        }
+
+        .music-toggle {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            z-index: 100;
+            background: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-elements" id="bg-elements">
+        <!-- Partikel akan di-generate oleh JS -->
+    </div>
+
+    <div class="music-toggle" onclick="toggleMusic()">
+        <span id="music-icon">🎵</span>
+    </div>
+    <audio id="bgAudio" loop>
+        <source src="Jamrud - Selamat Ulang Tahun (Lirik) [raIHudGtd_Q].mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="slide active" id="s1">
+        <div class="glass-card">
+            <h2 class="text-3xl font-bold mb-2 font-serif italic">Halo Ibu Iim...</h2>
+            <p class="mb-8 opacity-80">Sesuatu yang spesial sedang menanti Ibu hari ini.</p>
+            <div class="gift-box" onclick="openGift()">🎁</div>
+            <p class="mt-6 font-bold text-amber-700 animate-pulse">Ketuk kadonya untuk membuka ✨</p>
+        </div>
+    </div>
+
+    <div class="slide" id="s2">
+        <div class="glass-card">
+            <p class="text-sm tracking-widest uppercase mb-4">Hari yang sangat bermakna</p>
+            <h1 class="text-6xl font-serif italic text-amber-800 border-y-2 border-amber-200 py-4 mb-6">15 MEI 2026</h1>
+            <p class="leading-relaxed">Hari lahirnya sosok yang menerangi langkah kami dengan ilmu dan kebaikan.</p>
+            <button class="btn-fancy mt-8" onclick="nextSlide(3)">Lihat Kejutannya ➜</button>
+        </div>
+    </div>
+
+    <div class="slide" id="s3">
+        <div class="polaroid-wrapper mb-8">
+            <!-- FOTO UTAMA -->
+            <img src="Foto .jpeg" alt="Bu Iim" onerror="this.src='https://placehold.co/600x800/ffffff/8c6239?text=Guru+Kesayangan'">
+            <div class="polaroid-text">Pelita Hati Kami ✨</div>
+        </div>
+        <h2 class="text-4xl font-serif italic text-amber-900">Selamat Ulang Tahun, Ibu!</h2>
+        <button class="btn-fancy mt-8" onclick="nextSlide(4)">Ada Pesan Untuk Ibu ➜</button>
+    </div>
+
+    <div class="slide" id="s4">
+        <div class="glass-card text-left">
+            <h3 class="text-xl font-bold text-amber-800 mb-4 font-serif italic border-b pb-2">Dari Mia Silvia...</h3>
+            <div id="typing-container" class="italic leading-relaxed text-lg min-h-[150px]"></div>
+            <button id="final-trigger" class="btn-fancy mt-8 w-full opacity-0 pointer-events-none transition-opacity duration-1000" onclick="nextSlide(5)">Terakhir... ➜</button>
+        </div>
+    </div>
+
+    <div class="slide" id="s5">
+        <div class="glass-card">
+            <h1 class="text-5xl font-serif italic text-amber-800 mb-6">Bahagia Selalu!</h1>
+            <p class="mb-8">Semoga setiap doa baik yang Ibu panjatkan dikabulkan oleh-Nya. Terima kasih telah menjadi guru yang luar biasa.</p>
+            <div class="flex justify-center gap-4 text-4xl mb-8">
+                <span>🎂</span><span>💐</span><span>✨</span><span>🎈</span>
+            </div>
+            <button class="btn-fancy" onclick="restart()">Lihat Lagi ↺</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        function createParticles() {
+            const container = document.getElementById('bg-elements');
+            const icons = ['🌸', '✨', '❤️', '🎈', '⭐'];
+            for(let i = 0; i < 15; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating';
+                el.innerText = icons[Math.floor(Math.random() * icons.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.top = Math.random() * 100 + 'vh';
+                el.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                el.style.animationDelay = Math.random() * 5 + 's';
+                el.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                container.appendChild(el);
+            }
+        }
+        createParticles();
+
+        const audio = document.getElementById('bgAudio');
+        const icon = document.getElementById('music-icon');
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play().catch(e => console.log("Audio trigger needed"));
+                icon.innerText = '⏸️';
+            } else {
+                audio.pause();
+                icon.innerText = '🎵';
+            }
+        }
+
+        function openGift() {
+            toggleMusic();
+            confetti({
+                particleCount: 150,
+                spread: 80,
+                origin: { y: 0.6 },
+                colors: ['#af8934', '#faedcd', '#ffffff']
+            });
+            setTimeout(() => nextSlide(2), 500);
+        }
+
+        function nextSlide(n) {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.getElementById('s' + n).classList.add('active');
+
+            if(n === 4) startTyping();
+            if(n === 5) startFinalCelebration();
+        }
+
+        function startTyping() {
+            const text = "Ibu Iim yang kami banggakan... Terima kasih telah mengajar kami dengan hati. Di hari spesial ini, kami berdoa semoga Ibu senantiasa sehat, panjang umur, dan selalu dikelilingi kebahagiaan. Ibu bukan hanya guru bagi kami, tapi pelita yang takkan pernah padam. Selamat bertambah usia, Ibu!";
+            const container = document.getElementById('typing-container');
+            let i = 0;
+            container.innerHTML = "";
+
+            function type() {
+                if (i < text.length) {
+                    container.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, 40)
+                } else {
+                    const btn = document.getElementById('final-trigger');
+                    btn.classList.remove('opacity-0', 'pointer-events-none');
+                }
+            }
+            setTimeout(type, 800);
+        }
+
+        function startFinalCelebration() {
+            const end = Date.now() + (15 * 1000);
+            const colors = ['#af8934', '#e09f3e'];
+
+            (function frame() {
+                confetti({
+                    particleCount: 2,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: colors
+                });
+                confetti({
+                    particleCount: 2,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: colors
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        function restart() {
+            location.reload();
+        }
+    </script>
+</body>
+</html>
